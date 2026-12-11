@@ -31,11 +31,11 @@ const rules={
 const media=new Set(["Books","Music, Video and DVD","Software","Video Games and Gaming Accessories"]);
 function referralFee(cat,price,weight,dim){
  const r=rules[cat];if(!r)return {fee:null,status:"missing",note:"No UK category rate shown in supplied rate card"};
- const bands=r[0];let amount=0,prev=0,remaining=price;
- for(const [limit,rate] of bands){const part=limit===1?remaining:Math.max(0,Math.min(remaining,limit-prev));amount+=part*rate;if(limit!==Infinity)prev=limit;if(remaining<=limit)break;}
+ const bands=r[0].slice(0,-1);let amount=0,prev=0;
+ for(const [limit,rate] of bands){const part=limit===Infinity?Math.max(0,price-prev):Math.max(0,Math.min(price,limit)-prev);amount+=part*rate;if(limit!==Infinity)prev=limit;}
  const longest=Math.max(...dim),girth=2*(dim.reduce((a,b)=>a+b,0)-longest)+longest,bulky=weight>31.5||longest>175||girth>360,heavy=!bulky&&weight>23&&weight<=31.5,min=bulky?25:heavy?20:.25;
  const base=Math.max(amount,min),closing=media.has(cat)?0.5:0;
- return {fee:base+closing,status:"verified",note:r[1]+(min>0.25?" · special heavy-item minimum":"")+(closing?" · £0.50 media closing fee":"")};
+ return {fee:base+closing,status:"verified",note:r[0].at(-1)+(min>0.25?" · special heavy-item minimum":"")+(closing?" · £0.50 media closing fee":"")};
 }
 const small={name:"Small parcel",max:[35,25,12],unit:3.9,dim:2.1,weights:[.15,.4,.9,1.4,1.9,3.9],base:[2.91,3,3.04,3.05,3.25,3.27],peak:[3.02,3.11,3.15,3.16,3.37,3.39]};
 const standard={name:"Standard parcel",max:[45,34,26],unit:11.9,dim:7.96,weights:[.15,.4,.9,1.4,1.9,2.9,3.9,5.9,8.9,11.9],base:[2.94,3.01,3.06,3.26,3.48,3.49,3.54,3.56,3.57,3.58],peak:[3.05,3.12,3.18,3.38,3.61,3.62,3.67,3.69,3.70,3.71]};
