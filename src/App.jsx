@@ -109,7 +109,7 @@ function Status({kind="missing",children}){const I=kind==="verified"?CheckCircle
 function App(){
  const [product,setProduct]=useState(""),[category,setCategory]=useState("Consumer Electronics"),[price,setPrice]=useState("24.99"),[cost,setCost]=useState("7"),[length,setLength]=useState(""),[width,setWidth]=useState(""),[height,setHeight]=useState(""),[weight,setWeight]=useState(""),[battery,setBattery]=useState(false),[hazmat,setHazmat]=useState(false);
  const [research,setResearch]=useState(null),[loading,setLoading]=useState(false),[error,setError]=useState(""),[quantity,setQuantity]=useState("1"),[vat,setVat]=useState("unknown"),[saved,setSaved]=useState([]);
- const [storage,setStorage]=useState(""),[storageMonths,setStorageMonths]=useState("1"),[inbound,setInbound]=useState("0.35"),[prep,setPrep]=useState("0"),[returns,setReturns]=useState("0.25"),[other,setOther]=useState("0"),[importFreight,setImportFreight]=useState("0"),[dutyRate,setDutyRate]=useState("0");
+ const [storage,setStorage]=useState(""),[storageMonths,setStorageMonths]=useState("1"),[inbound,setInbound]=useState("0"),[prep,setPrep]=useState("0"),[returns,setReturns]=useState("0"),[other,setOther]=useState("0"),[importFreight,setImportFreight]=useState("0"),[dutyRate,setDutyRate]=useState("0");
  const p=Math.max(0,Number(price)||0),c=Math.max(0,Number(cost)||0),qty=Math.max(1,Math.floor(Number(quantity)||1));
  const ref=useMemo(()=>referralFee(category,p,Number(weight)||0,[Number(length)||0,Number(width)||0,Number(height)||0]),[category,p,weight,length,width,height]);
  const fba=useMemo(()=>fbaFee(length,width,height,weight,category,battery,hazmat),[length,width,height,weight,category,battery,hazmat]);
