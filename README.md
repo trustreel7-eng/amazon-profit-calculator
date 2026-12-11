@@ -46,3 +46,18 @@ When VAT-registered mode is enabled, the calculator estimates profit excluding 2
 ## License
 
 MIT
+
+
+## Amazon UK catalogue integration (optional)
+
+The `/api/catalog` serverless endpoint can search the UK Amazon catalogue through the Selling Partner API Catalog Items API. It returns ASIN candidates and package dimensions/weight when Amazon provides those attributes. The browser never receives LWA secrets or refresh tokens.
+
+Configure these encrypted Vercel environment variables for Preview and Production:
+
+- `AMAZON_LWA_CLIENT_ID`
+- `AMAZON_LWA_CLIENT_SECRET`
+- `AMAZON_LWA_REFRESH_TOKEN`
+
+The Amazon developer application must be registered and authorized for the seller account, with the required Catalog Items access. UK marketplace ID: `A1F83G8C2ARO7P`; SP-API Europe endpoint: `https://sellingpartnerapi-eu.amazon.com`.
+
+Catalogue dimensions are reported catalogue data, not a guarantee of Amazon's final FBA-measured package. Confirm the exact ASIN/variation and package before purchasing or using a size-tier estimate. If credentials are absent, the endpoint returns a setup message and the rest of the calculator remains usable.
