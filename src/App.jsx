@@ -96,7 +96,7 @@ function fbaFee(l,w,h,kg,cat,battery,hazmat){
    const os=oversize.find(t=>(!t.max||inside(d,t.max))&&unit<=t.unit&&(!t.min||unit>t.min)&&dim<=t.dim);
    if(os){tier=os.name;base=os.base+Math.max(0,charge-os.limit)*os.inc;}
    else if(unit>31.5||d[0]>175||2*(d[1]+d[2])+d[0]>360){tier="Special oversize";const bands=[30,40,50,60],fees=[16.22,17.24,34.38,42.04],i=bands.findIndex(x=>unit<=x);base=i<0?42.04+(unit-60)*.35:fees[i];}
-   else if(unit>23&&unit<=31.5&&dim<=126){tier="Heavy oversize";base=13.04;}
+   else if(unit>23&&unit<=31.5&&dim<=126){tier="Heavy oversize";base=13.04+Math.max(0,charge-31.5)*.09;}
   }
  }
  if(base===null)return {fee:null,status:"missing",tier:tier||"No published size band match",note:"Check package dimensions/weight and Amazon's assigned tier."};
