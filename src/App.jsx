@@ -121,7 +121,8 @@ function App(){
    if(i===2){try{const r=await fetch("/api/catalog",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({product})});const d=await r.json();if(r.ok){setCatalogue(d);setCatalogError("");}else setCatalogError(d.error||"Amazon catalogue lookup unavailable");}catch{setCatalogError("Amazon catalogue lookup unavailable. Add SP-API credentials to enable it.");}}
   }
   setAnalysisStep(analysisStages.length);setLoading(false);setAnalyzed(true);
- },[quantity,setQuantity]=useState("1"),[vat,setVat]=useState("unknown"),[saved,setSaved]=useState([]);
+ }
+ const [quantity,setQuantity]=useState("1"),[vat,setVat]=useState("unknown"),[saved,setSaved]=useState([]);
  const [catalogue,setCatalogue]=useState(null),[catalogLoading,setCatalogLoading]=useState(false),[catalogError,setCatalogError]=useState(""),[selectedAsin,setSelectedAsin]=useState("");
  const [storage,setStorage]=useState(""),[storageMonths,setStorageMonths]=useState("1"),[inbound,setInbound]=useState("0"),[prep,setPrep]=useState("0"),[returns,setReturns]=useState("0"),[other,setOther]=useState("0"),[importFreight,setImportFreight]=useState("0"),[dutyRate,setDutyRate]=useState("0");
  const p=Math.max(0,Number(price)||0),c=Math.max(0,Number(cost)||0),qty=Math.max(1,Math.floor(Number(quantity)||1));
