@@ -2,40 +2,69 @@ import { useMemo, useState } from "react";
 import { Search, Calculator, ExternalLink, Download, RotateCcw, Package, PoundSterling, ShieldCheck, AlertTriangle, CheckCircle2, Clock3, ArrowUpRight, Sparkles, Ruler } from "lucide-react";
 const categories=["Amazon Device Accessories","Automotive and Powersports","Baby Products","Baby Pushchairs and Safety Equipment","Rucksacks and Handbags","Beauty, Health and Personal Care","Personal care appliances","Reusable Work and Safety Gloves","Beer, Wine and Spirits","Books","Business, Industrial and Scientific Supplies","Compact Appliances","Clothing and Accessories","Commercial Electrical and Energy Supplies","Computers","Consumer Electronics","Cycling","Cycling Accessories","Electronic Accessories; Computer Accessories","Printer and Scanner Accessories","Eyewear","Eyewear Protection","Footwear","Full-Size Appliances","Furniture","Furniture Accessories","Grocery and Gourmet","Handmade","Home Products","Kitchen","Home Linen and Rugs","Jewellery","Lawn and Garden","Luggage","Luggage Accessories","Mattresses","Music, Video and DVD","Musical Instruments and AV Production","Office Products","Packing Materials","Pet Supplies","Pet Clothing and Food","Software","Sports and Outdoors","Tyres","Tools and Home Improvement","Door, Window and Shower Accessories","Home Adhesives and Cable Ties","Toys and Games","Video Games and Gaming Accessories","Video Game Consoles","Vitamins, Minerals & Supplements","Watches","Everything else"];
 const rules={
-"Amazon Device Accessories":[[[1,.45],"45% flat"],
-"Automotive and Powersports":[[[45,.15],[Infinity,.09],"15% up to £45, then 9%"],
-"Baby Products":[[[10,.08],[Infinity,.15],"8% up to £10, then 15%"],
-"Baby Pushchairs and Safety Equipment":[[[10,.08],[Infinity,.15],"8% up to £10, then 15%"],
-"Rucksacks and Handbags":[[[1,.15],"15% flat"],
-"Beauty, Health and Personal Care":[[[10,.08],[Infinity,.15],"8% up to £10, then 15%"],
-"Personal care appliances":[[[10,.08],[Infinity,.15],"8% up to £10, then 15%"],
-"Reusable Work and Safety Gloves":[[[10,.08],[Infinity,.15],"8% up to £10, then 15%"],
-"Beer, Wine and Spirits":[[[1,.10],"10% flat"],"Books":[[[1,.15],"15% + £0.50 media closing fee"],
-"Business, Industrial and Scientific Supplies":[[[1,.15],"15% flat"],"Compact Appliances":[[[1,.15],"15% flat"],
-"Clothing and Accessories":[[[15,.05],[20,.10],[Infinity,.15],"5% to £15; 10% £15–£20; 15% above"],
-"Commercial Electrical and Energy Supplies":[[[1,.12],"12% flat"],"Computers":[[[1,.07],"7% flat"],"Consumer Electronics":[[[1,.07],"7% flat"],
-"Cycling":null,"Cycling Accessories":[[[1,.15],"15% flat"],
-"Electronic Accessories; Computer Accessories":[[[100,.15],[Infinity,.08],"15% to £100, then 8%"],
-"Printer and Scanner Accessories":[[[100,.15],[Infinity,.08],"15% to £100, then 8%"],
-"Eyewear":[[[1,.15],"15% flat"],"Eyewear Protection":[[[1,.15],"15% flat"],"Footwear":[[[1,.15],"15% flat"],"Full-Size Appliances":[[[1,.07],"7% flat"],
-"Furniture":[[[175,.15],[Infinity,.10],"15% to £175, then 10%"],"Furniture Accessories":[[[1,.13],"13% flat"],
-"Grocery and Gourmet":[[[10,.05],[Infinity,.15],"5% to £10, then 15%"],"Handmade":[[[1,.12],"12% flat"],
-"Home Products":[[[20,.08],[Infinity,.15],"8% to £20, then 15%"],"Kitchen":[[[1,.15],"15% flat"],"Home Linen and Rugs":[[[1,.15],"15% flat"],
-"Jewellery":[[[225,.20],[Infinity,.05],"20% to £225, then 5%"],"Lawn and Garden":[[[1,.15],"15% flat"],"Luggage":[[[1,.15],"15% flat"],"Luggage Accessories":[[[1,.15],"15% flat"],"Mattresses":[[[1,.15],"15% flat"],
-"Music, Video and DVD":[[[1,.15],"15% + £0.50 media closing fee"],"Musical Instruments and AV Production":[[[1,.12],"12% flat"],"Office Products":[[[1,.15],"15% flat"],"Packing Materials":[[[1,.15],"15% flat"],"Pet Supplies":[[[1,.15],"15% flat"],
-"Pet Clothing and Food":[[[10,.05],[Infinity,.15],"5% to £10, then 15%"],"Software":[[[1,.15],"15% + £0.50 media closing fee"],"Sports and Outdoors":[[[1,.15],"15% flat"],"Tyres":[[[1,.07],"7% flat"],
-"Tools and Home Improvement":[[[1,.13],"13% flat"],"Door, Window and Shower Accessories":[[[1,.13],"13% flat"],"Home Adhesives and Cable Ties":[[[1,.13],"13% flat"],
-"Toys and Games":[[[1,.15],"15% flat"],"Video Games and Gaming Accessories":[[[1,.15],"15% + £0.50 media closing fee"],"Video Game Consoles":[[[1,.08],"8% flat"],
-"Vitamins, Minerals & Supplements":[[[10,.05],[Infinity,.15],"5% to £10, then 15%"],"Watches":[[[225,.15],[Infinity,.05],"15% to £225, then 5%"],"Everything else":[[[1,.15],"15% flat"]
+"Amazon Device Accessories":{bands:[[Infinity,.45]],note:"45% flat"},
+"Automotive and Powersports":{bands:[[45,.15],[Infinity,.09]],note:"15% to £45, then 9%"},
+"Baby Products":{bands:[[10,.08],[Infinity,.15]],note:"8% to £10, then 15%"},
+"Baby Pushchairs and Safety Equipment":{bands:[[10,.08],[Infinity,.15]],note:"8% to £10, then 15%"},
+"Rucksacks and Handbags":{bands:[[Infinity,.15]],note:"15% flat"},
+"Beauty, Health and Personal Care":{bands:[[10,.08],[Infinity,.15]],note:"8% to £10, then 15%"},
+"Personal care appliances":{bands:[[10,.08],[Infinity,.15]],note:"8% to £10, then 15%"},
+"Reusable Work and Safety Gloves":{bands:[[10,.08],[Infinity,.15]],note:"8% to £10, then 15%"},
+"Beer, Wine and Spirits":{bands:[[Infinity,.10]],note:"10% flat"},
+"Books":{bands:[[Infinity,.15]],note:"15% + £0.50 media closing fee"},
+"Business, Industrial and Scientific Supplies":{bands:[[Infinity,.15]],note:"15% flat"},
+"Compact Appliances":{bands:[[Infinity,.15]],note:"15% flat"},
+"Clothing and Accessories":{bands:[[15,.05],[20,.10],[Infinity,.15]],note:"5% to £15; 10% £15–£20; 15% above; FBA/Prime over £40 has a special rate"},
+"Commercial Electrical and Energy Supplies":{bands:[[Infinity,.12]],note:"12% flat"},
+"Computers":{bands:[[Infinity,.07]],note:"7% flat"},
+"Consumer Electronics":{bands:[[Infinity,.07]],note:"7% flat"},
+"Cycling":null,
+"Cycling Accessories":{bands:[[Infinity,.15]],note:"15% flat"},
+"Electronic Accessories; Computer Accessories":{bands:[[100,.15],[Infinity,.08]],note:"15% to £100, then 8%"},
+"Printer and Scanner Accessories":{bands:[[100,.15],[Infinity,.08]],note:"15% to £100, then 8%"},
+"Eyewear":{bands:[[Infinity,.15]],note:"15% flat"},
+"Eyewear Protection":{bands:[[Infinity,.15]],note:"15% flat"},
+"Footwear":{bands:[[Infinity,.15]],note:"15% flat"},
+"Full-Size Appliances":{bands:[[Infinity,.07]],note:"7% flat"},
+"Furniture":{bands:[[175,.15],[Infinity,.10]],note:"15% to £175, then 10%"},
+"Furniture Accessories":{bands:[[Infinity,.13]],note:"13% flat"},
+"Grocery and Gourmet":{bands:[[10,.05],[Infinity,.15]],note:"5% to £10, then 15%"},
+"Handmade":{bands:[[Infinity,.12]],note:"12% flat"},
+"Home Products":{bands:[[20,.08],[Infinity,.15]],note:"8% to £20, then 15%"},
+"Kitchen":{bands:[[Infinity,.15]],note:"15% flat"},
+"Home Linen and Rugs":{bands:[[Infinity,.15]],note:"15% flat"},
+"Jewellery":{bands:[[225,.20],[Infinity,.05]],note:"20% to £225, then 5%"},
+"Lawn and Garden":{bands:[[Infinity,.15]],note:"15% flat"},
+"Luggage":{bands:[[Infinity,.15]],note:"15% flat"},
+"Luggage Accessories":{bands:[[Infinity,.15]],note:"15% flat"},
+"Mattresses":{bands:[[Infinity,.15]],note:"15% flat"},
+"Music, Video and DVD":{bands:[[Infinity,.15]],note:"15% + £0.50 media closing fee"},
+"Musical Instruments and AV Production":{bands:[[Infinity,.12]],note:"12% flat"},
+"Office Products":{bands:[[Infinity,.15]],note:"15% flat"},
+"Packing Materials":{bands:[[Infinity,.15]],note:"15% flat"},
+"Pet Supplies":{bands:[[Infinity,.15]],note:"15% flat"},
+"Pet Clothing and Food":{bands:[[10,.05],[Infinity,.15]],note:"5% to £10, then 15%"},
+"Software":{bands:[[Infinity,.15]],note:"15% + £0.50 media closing fee"},
+"Sports and Outdoors":{bands:[[Infinity,.15]],note:"15% flat"},
+"Tyres":{bands:[[Infinity,.07]],note:"7% flat"},
+"Tools and Home Improvement":{bands:[[Infinity,.13]],note:"13% flat"},
+"Door, Window and Shower Accessories":{bands:[[Infinity,.13]],note:"13% flat"},
+"Home Adhesives and Cable Ties":{bands:[[Infinity,.13]],note:"13% flat"},
+"Toys and Games":{bands:[[Infinity,.15]],note:"15% flat"},
+"Video Games and Gaming Accessories":{bands:[[Infinity,.15]],note:"15% + £0.50 media closing fee"},
+"Video Game Consoles":{bands:[[Infinity,.08]],note:"8% flat"},
+"Vitamins, Minerals & Supplements":{bands:[[10,.05],[Infinity,.15]],note:"5% to £10, then 15%"},
+"Watches":{bands:[[225,.15],[Infinity,.05]],note:"15% to £225, then 5%"},
+"Everything else":{bands:[[Infinity,.15]],note:"15% flat"}
 };
 const media=new Set(["Books","Music, Video and DVD","Software","Video Games and Gaming Accessories"]);
 function referralFee(cat,price,weight,dim){
  const r=rules[cat];if(!r)return {fee:null,status:"missing",note:"No UK category rate shown in supplied rate card"};
- const bands=r[0].slice(0,-1);let amount=0,prev=0;
- if(bands.length===1&&bands[0][0]===1){amount=price*bands[0][1];}else{for(const [limit,rate] of bands){const part=limit===Infinity?Math.max(0,price-prev):Math.max(0,Math.min(price,limit)-prev);amount+=part*rate;if(limit!==Infinity)prev=limit;}}
+ let amount=0,prev=0;const bands=r.bands;
+ if(cat==="Clothing and Accessories"&&price>40){amount=40*.15+(price-40)*.07;}else{for(const [limit,rate] of bands){const part=limit===Infinity?Math.max(0,price-prev):Math.max(0,Math.min(price,limit)-prev);amount+=part*rate;if(limit!==Infinity)prev=limit;}}
  const longest=Math.max(...dim),girth=2*(dim.reduce((a,b)=>a+b,0)-longest)+longest,bulky=weight>31.5||longest>175||girth>360,heavy=!bulky&&weight>23&&weight<=31.5,min=bulky?25:heavy?20:.25;
  const base=Math.max(amount,min),closing=media.has(cat)?0.5:0;
- return {fee:base+closing,status:"verified",note:r[0].at(-1)+(min>0.25?" · special heavy-item minimum":"")+(closing?" · £0.50 media closing fee":"")};
+ return {fee:base+closing,status:"verified",note:r.note+(cat==="Clothing and Accessories"&&price>40?" · FBA/Prime >£40 special rate":"")+(min>0.25?" · special heavy-item minimum":"")+(closing?" · £0.50 media closing fee":"")};
 }
 const small={name:"Small parcel",max:[35,25,12],unit:3.9,dim:2.1,weights:[.15,.4,.9,1.4,1.9,3.9],base:[2.91,3,3.04,3.05,3.25,3.27],peak:[3.02,3.11,3.15,3.16,3.37,3.39]};
 const standard={name:"Standard parcel",max:[45,34,26],unit:11.9,dim:7.96,weights:[.15,.4,.9,1.4,1.9,2.9,3.9,5.9,8.9,11.9],base:[2.94,3.01,3.06,3.26,3.48,3.49,3.54,3.56,3.57,3.58],peak:[3.05,3.12,3.18,3.38,3.61,3.62,3.67,3.69,3.70,3.71]};
