@@ -21,3 +21,5 @@
 .analysis-stage.active{color:#1d3927;font-weight:800}.analysis-stage.active .stage-icon,.analysis-stage.done .stage-icon{background:#e8f6ed;color:#21854d}.analysis-stage.done{color:#62806c}
 .analysis-stage small{margin-left:auto;font-size:9px;color:#829087}.analysis-foot{font-size:10px;color:#87938a;line-height:1.6;margin:18px 0 0}
 @media(max-width:560px){.start-shell,.analysis-shell{padding:18px}.start-card,.analysis-card{padding:23px 19px}.analysis-card h1{font-size:25px}}
+
+.estimate-tag{display:inline-flex;align-items:center;margin:10px 0 4px;padding:7px 10px;border-radius:20px;background:#fff5df;color:#936414;font-size:9px;font-weight:800;letter-spacing:.6px}
