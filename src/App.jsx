@@ -32,7 +32,7 @@ const media=new Set(["Books","Music, Video and DVD","Software","Video Games and 
 function referralFee(cat,price,weight,dim){
  const r=rules[cat];if(!r)return {fee:null,status:"missing",note:"No UK category rate shown in supplied rate card"};
  const bands=r[0].slice(0,-1);let amount=0,prev=0;
- for(const [limit,rate] of bands){const part=limit===Infinity?Math.max(0,price-prev):Math.max(0,Math.min(price,limit)-prev);amount+=part*rate;if(limit!==Infinity)prev=limit;}
+ if(bands.length===1&&bands[0][0]===1){amount=price*bands[0][1];}else{for(const [limit,rate] of bands){const part=limit===Infinity?Math.max(0,price-prev):Math.max(0,Math.min(price,limit)-prev);amount+=part*rate;if(limit!==Infinity)prev=limit;}}
  const longest=Math.max(...dim),girth=2*(dim.reduce((a,b)=>a+b,0)-longest)+longest,bulky=weight>31.5||longest>175||girth>360,heavy=!bulky&&weight>23&&weight<=31.5,min=bulky?25:heavy?20:.25;
  const base=Math.max(amount,min),closing=media.has(cat)?0.5:0;
  return {fee:base+closing,status:"verified",note:r[0].at(-1)+(min>0.25?" · special heavy-item minimum":"")+(closing?" · £0.50 media closing fee":"")};
