@@ -15,7 +15,8 @@ export default async function handler(req, res) {
       try { const parsed = new URL(url, "https://duckduckgo.com"); url = parsed.searchParams.get("uddg") || url; } catch {}
       if (!/^https?:\/\//i.test(url)) continue;
       let domain = ""; try { domain = new URL(url).hostname.replace(/^www\./, ""); } catch {}
-      results.push({ title: clean(match[2]), url, snippet: clean(match[3]), domain });
+      const asinMatch = url.match(/\/(?:dp|gp\/product|product)\/([A-Z0-9]{10})(?:[/?]|$)/i);
+      results.push({ title: clean(match[2]), url, snippet: clean(match[3]), domain, asin: domain.endsWith("amazon.co.uk") && asinMatch ? asinMatch[1].toUpperCase() : null, asinStatus: domain.endsWith("amazon.co.uk") && asinMatch ? "candidate" : null });
       if (results.length >= 8) break;
     }
     return res.status(200).json({ product: product.trim(), category, provider: "DuckDuckGo public web search", searchedAt: new Date().toISOString(), results, limitations: ["Search snippets are research leads, not verified sales, demand, rank or supplier quotations.", "Packaged dimensions and weight must be confirmed before the exact FBA fulfilment tier can be calculated.", "Seller Central-only fees and seller-specific tax treatment are not available from public search."] });
